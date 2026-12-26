@@ -1,0 +1,91 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. DATA SOURCING
+df = pd.read_csv("online_shoppers_intention.csv")
+
+print("Dataset loaded successfully!")
+print(df.head())
+
+# 2. SCHEMA INSPECTION
+print("\nDataset Shape:")
+print(df.shape)
+
+print("\nColumn Names:")
+print(df.columns)
+
+print("\nData Types:")
+print(df.dtypes)
+
+# 3. DATASET DESCRIPTION
+print("\nDataset Description:")
+print(df.describe(include="all"))
+
+# 4. UNIT INSPECTION
+print("\nUnit Information:")
+print("Duration: Seconds")
+print("BounceRates: Rate (0 to 1)")
+print("ExitRates: Rate (0 to 1)")
+print("SpecialDay: Score (0 to 1)")
+print("Administrative, Informational, ProductRelated: Page counts")
+
+# 5. TIMESTAMP INSPECTION
+print("\nAvailable Months:")
+print(df["Month"].unique())
+
+print("Full timestamp is not available in this dataset.")
+
+# 6. MISSING VALUE DETECTION
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# 7. DUPLICATE DETECTION
+print("\nDuplicate Rows:")
+print(df.duplicated().sum())
+
+print("\nSession ID is not available in this dataset.")
+
+# 8. DATA CLEANING
+df = df.drop_duplicates()
+df = df.dropna()
+
+print("\nData Cleaning Completed!")
+print("Clean Dataset Shape:", df.shape)
+
+# 9. EVENT-TIME PREPARATION
+month_order = {
+    "Jan": 1, "Feb": 2, "Mar": 3,
+    "Apr": 4, "May": 5, "June": 6,
+    "Jul": 7, "Aug": 8, "Sep": 9,
+    "Oct": 10, "Nov": 11, "Dec": 12
+}
+
+df["Month_Number"] = df["Month"].map(month_order)
+df = df.sort_values("Month_Number")
+
+print("\nEvent-Time Preparation Completed!")
+print(df[["Month", "Month_Number"]].head())
+
+# 10. DATA PROVENANCE
+print("\nDATA PROVENANCE")
+print("Dataset: Online Shoppers Purchasing Intention")
+print("Domain: E-commerce")
+print("Source: UCI Machine Learning Repository")
+print("File: online_shoppers_intention.csv")
+
+# 11. SAVE CLEAN DATASET
+df.to_csv("cleaned_online_shoppers.csv", index=False)
+
+print("\nClean Dataset Saved Successfully!")
+
+# 12. GRAPH GENERATION
+df["Month"].value_counts().plot(kind="bar")
+
+plt.title("Online Shopping Sessions by Month")
+plt.xlabel("Month")
+plt.ylabel("Number of Sessions")
+plt.tight_layout()
+plt.show()
+
+print("\nALL TASKS COMPLETED!")
